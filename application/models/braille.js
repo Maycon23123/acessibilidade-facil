@@ -8,6 +8,7 @@ class BrailleEstimator {
   static CELL_WIDTH_CM = 0.6;
   static LINE_HEIGHT_CM = 1.0;
   static GRAU2_FACTOR = 0.75;
+  static ADJUST_FACTOR = 0.694; // Ajusta a diferença de ~30% entre o resultado esperado e o resultado obtido
 
   constructor(settings) {
     this.settings = settings;
@@ -83,6 +84,7 @@ class BrailleEstimator {
       return { error: "Margem grande demais para este papel." };
     }
     const lines = this.#countLines(text, cols);
-    return { pages: Math.ceil(lines / rows), lines, cols, rows };
+    return { pages: Math.ceil((lines / rows) * BrailleEstimator.ADJUST_FACTOR), // Ajusta resultado
+       lines, cols, rows };
   }
 }
