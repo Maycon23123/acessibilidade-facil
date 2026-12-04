@@ -1,0 +1,23 @@
+{
+  "name": "application",
+  "version": "1.0.0",
+  "description": "Esta pasta contém o código da aplicação web do projeto **Acessibilidade fácil**: um programa que estima quantas folhas serão necessárias para imprimir um texto em braile, a partir de texto digitado ou de arquivos `.txt`, `.md`, `.pdf` e `.docx`.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.rapazes.acessibilidadefacil",
+    "productName": "Estimador Braille",
+    "win": { "target": "nsis" }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}
